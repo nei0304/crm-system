@@ -1,0 +1,4 @@
+npm init -y
+npm i express cors dotenv
+npm i -D typescript @types/express @types/node @types/cors tsx
+npx tsc --init

@@ -1,0 +1,18 @@
+npm create vite@latest crm-front -- --template react-ts
+cd crm-front
+npm i
+npm i @tanstack/react-query axios
+npm i react-hook-form @hookform/resolvers zod react-toastify
+
+
+
+
+
+const queryClient = useQueryClient()
+
+const { mutate } = useMutation({
+  mutationFn: (data) => api.post('/api/create-lead', data),
+  onSuccess: () => {
+    queryClient.invalidateQueries({ queryKey: ['leads'] })
+  }
+})
